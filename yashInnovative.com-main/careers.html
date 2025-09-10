@@ -1,124 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Careers - Career Portal</title>
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Sectors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Segoe UI', sans-serif; background-color: #f9f9f9; margin:0; padding-top:100px; }
-    header { position: fixed; width: 100%; top:0; z-index:1000; background-color:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.05);}
-    .nav-link, .dropdown-item { color: #333; }
-    .nav-link:hover, .dropdown-item:hover { color:#007bff; }
-    .btn-primary { background-color:#007bff; border:none; }
-    .btn-primary:hover { background-color:#0056b3; }
-    .banner { text-align:center; padding:60px 20px 40px; background:linear-gradient(145deg,#f1f1f1,#fff);}
-    .banner h1 { font-size:3rem; font-weight:bold; margin-bottom:20px; }
-    .banner p { font-size:1.2rem; color:#666; }
-    .job-section { padding:50px 20px; }
-    .job-card { transition: transform 0.3s, box-shadow 0.3s; border-radius:10px; background:#fff; box-shadow:0 0 15px rgba(0,0,0,0.05); padding:20px; animation:fadeInUp 0.8s forwards; }
-    .job-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.1); }
-    .job-body h5 { font-weight:600; margin-bottom:10px; }
-    .job-body p { font-size:14px; color:#777; margin:0; }
-    @keyframes fadeInUp { from { opacity:0; transform:translateY(30px);} to { opacity:1; transform:translateY(0);} }
-    footer { background:#fff; padding:40px 0; margin-top:60px; border-top:1px solid #eee; }
-    .footer-logo { width:100px; }
-    .footer-links a { display:block; margin:5px 0; color:#666; text-decoration:none; }
-    .footer-links a:hover { text-decoration:underline; }
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0066ff, #00c6ff);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 40px;
+    }
+
+    .sector-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sector-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .sector-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .sector-content {
+      padding: 20px;
+    }
+
+    .sector-content h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #0066ff;
+    }
+
+    .sector-content p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .sector-content ul {
+      padding-left: 20px;
+      margin: 0 0 15px;
+    }
+
+    .sector-content ul li {
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0066ff;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #004bb5;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #ddd;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: auto;
+    }
+
+    footer .footer-links {
+      margin-bottom: 10px;
+    }
+
+    footer .footer-links a {
+      color: #00c6ff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    footer .footer-links a:hover {
+      color: #fff;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Explore Career Sectors</h1>
+    <p>Find your dream career path with insights, roles, and opportunities.</p>
+  </header>
 
-<!-- Header -->
-<header class="py-2">
-  <div class="container-fluid d-flex justify-content-between align-items-center">
-    <a href="./" class="logo d-flex align-items-center"><img src="logo.jpg" alt="Career Portal Logo" style="width:100px;height:80px;"></a>
-    <nav class="navbar navbar-expand-lg">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="./">Home</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="careersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Careers</a>
-          <ul class="dropdown-menu" aria-labelledby="careersDropdown">
-            <li><a class="dropdown-item" href="careers.html">Jobs</a></li>
-            <li><a class="dropdown-item" href="#">Blogs</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-primary" href="mailto:career@careerportal.com">Get Started</a>
-  </div>
-</header>
-
-<!-- Hero Banner -->
-<section class="banner">
   <div class="container">
-    <h1>Explore Careers at Career Portal</h1>
-    <p>Discover exciting job opportunities and grow with us.</p>
+    <!-- IT Sector -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/it-technicians-doing-different-tasks_23-2148685092.jpg" alt="IT Sector">
+      <div class="sector-content">
+        <h2>IT Sector</h2>
+        <p>The IT sector powers global technology, creating solutions that drive innovation and digital transformation.</p>
+        <ul>
+          <li>Software Developer</li>
+          <li>System Administrator</li>
+          <li>Cloud Engineer</li>
+          <li>Cyber Security Analyst</li>
+        </ul>
+        <a href="#" class="btn">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Data Analytics -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/data-analytics-concept-illustration_114360-805.jpg" alt="Data Analyst">
+      <div class="sector-content">
+        <h2>Data Analytics</h2>
+        <p>Data Analysts transform raw data into actionable insights to guide business strategy and decision-making.</p>
+        <ul>
+          <li>Business Intelligence Analyst</li>
+          <li>Data Scientist</li>
+          <li>Machine Learning Engineer</li>
+          <li>Data Engineer</li>
+        </ul>
+        <a href="#" class="btn">Explore Opportunities</a>
+      </div>
+    </div>
+
+    <!-- Web Development -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/programming-concept-illustration_114360-1213.jpg" alt="Web Development">
+      <div class="sector-content">
+        <h2>Web Development</h2>
+        <p>Web developers build and maintain websites, creating interactive experiences for millions of users worldwide.</p>
+        <ul>
+          <li>Frontend Developer</li>
+          <li>Backend Developer</li>
+          <li>Full-Stack Engineer</li>
+          <li>UI/UX Designer</li>
+        </ul>
+        <a href="#" class="btn">See Careers</a>
+      </div>
+    </div>
+
+    <!-- Healthcare -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/medical-concept-illustration_114360-5405.jpg" alt="Healthcare">
+      <div class="sector-content">
+        <h2>Healthcare</h2>
+        <p>The healthcare sector is dedicated to saving lives and improving well-being through medical innovation and care.</p>
+        <ul>
+          <li>Doctor</li>
+          <li>Nurse</li>
+          <li>Medical Researcher</li>
+          <li>Healthcare IT Specialist</li>
+        </ul>
+        <a href="#" class="btn">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Finance -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/financial-analyst-concept-illustration_114360-820.jpg" alt="Finance">
+      <div class="sector-content">
+        <h2>Finance</h2>
+        <p>The finance sector manages money, investments, and economic growth worldwide.</p>
+        <ul>
+          <li>Financial Analyst</li>
+          <li>Investment Banker</li>
+          <li>Accountant</li>
+          <li>Auditor</li>
+        </ul>
+        <a href="#" class="btn">Discover Careers</a>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/teacher-concept-illustration_114360-5452.jpg" alt="Education">
+      <div class="sector-content">
+        <h2>Education</h2>
+        <p>The education sector shapes future generations by fostering learning and innovation.</p>
+        <ul>
+          <li>Teacher</li>
+          <li>Professor</li>
+          <li>Curriculum Developer</li>
+          <li>Educational Technologist</li>
+        </ul>
+        <a href="#" class="btn">Get Involved</a>
+      </div>
+    </div>
+
+    <!-- Marketing -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/marketing-research-concept-illustration_114360-1496.jpg" alt="Marketing">
+      <div class="sector-content">
+        <h2>Marketing</h2>
+        <p>Marketing connects businesses with customers through creative strategies and digital campaigns.</p>
+        <ul>
+          <li>Digital Marketer</li>
+          <li>SEO Specialist</li>
+          <li>Content Creator</li>
+          <li>Brand Manager</li>
+        </ul>
+        <a href="#" class="btn">Join Marketing</a>
+      </div>
+    </div>
+
+    <!-- Engineering -->
+    <div class="sector-card">
+      <img src="https://img.freepik.com/free-vector/engineering-concept-illustration_114360-3922.jpg" alt="Engineering">
+      <div class="sector-content">
+        <h2>Engineering</h2>
+        <p>Engineers design and build the infrastructure and technologies that drive progress.</p>
+        <ul>
+          <li>Civil Engineer</li>
+          <li>Mechanical Engineer</li>
+          <li>Electrical Engineer</li>
+          <li>Software Engineer</li>
+        </ul>
+        <a href="#" class="btn">Explore Fields</a>
+      </div>
+    </div>
+
+    <!-- Hospitality -->
+   <div class="sector-card">
+  <img src="assets/img/intern.jpeg" alt="Internships">
+  <div class="sector-content">
+    <h2>Internships</h2>
+    <p>Internships provide students and fresh graduates with practical experience, skill development, and industry exposure to kick-start their careers.</p>
+    <ul>
+      <li>Software Development Intern</li>
+      <li>Data Analyst Intern</li>
+      <li>Marketing Intern</li>
+      <li>HR Intern</li>
+    </ul>
+    <a href="#" class="btn">Find Internships</a>
   </div>
-</section>
+</div>
 
-<!-- Job Listings -->
-<main class="job-section container">
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="job-card">
-        <div class="job-body">
-          <h5>Accountant</h5>
-          <p>May 29, 2025 — by <strong>admin</strong></p>
-          <a href="assets/img/Accounting.jpg" class="btn btn-sm btn-outline-primary mt-2">More Details</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="job-card">
-        <div class="job-body">
-          <h5>Design Engineer</h5>
-          <p>Dec 9, 2024 — by <strong>admin</strong></p>
-          <a href="assets/img/design.jpg" class="btn btn-sm btn-outline-primary mt-2">More Details</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="job-card">
-        <div class="job-body">
-          <h5>Site Engineer</h5>
-          <p>Dec 9, 2024 — by <strong>admin</strong></p>
-          <a href="assets/img/site.jpg" class="btn btn-sm btn-outline-primary mt-2">More Details</a>
-        </div>
-      </div>
-    </div>
   </div>
-</main>
 
-<!-- Footer -->
-<footer>
-  <div class="container">
-    <div class="row text-center text-md-start">
-      <div class="col-md-4 mb-3">
-        <img src="logo.jpg" class="footer-logo" alt="Career Portal Logo">
-        <p class="mt-2">Career Portal</p>
-      </div>
-      <div class="col-md-4 footer-links">
-        <h6>Quick Links</h6>
-        <a href="./">Home</a>
-        <a href=".careers.html">Careers</a>
-        <a href="#">Blogs</a>
-      </div>
-      <div class="col-md-4 footer-links">
-        <h6>Contact</h6>
-        <a href="mailto:career@careerportal.com">career@careerportal.com</a>
-      </div>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
     </div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <p>&copy; 2025 Career Portal. All Rights Reserved.</p>
+  </footer>
 </body>
 </html>
